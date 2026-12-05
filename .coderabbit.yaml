@@ -1,0 +1,8 @@
+language: ko-KR
+reviews:
+  path_instructions:
+    - path: "src/main/java/**/*.java"
+      instructions: |
+        11주차 배달 앱 REST API 실습입니다. 참고 회원 API 3개 외에 직접 설계한 API 6개를 구현합니다.
+        HTTP 메서드와 URI, DTO의 입력 검증, 400·404 상태 코드, 쓰기 트랜잭션을 중심으로 피드백해주세요.
+        검색·페이징은 선택입니다. 인증, 결제, ERD 제출을 요구하지 마세요.

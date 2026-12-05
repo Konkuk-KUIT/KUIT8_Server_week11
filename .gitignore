@@ -1,0 +1,16 @@
+# Build
+build/
+out/
+target/
+
+# Gradle
+.gradle/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+.env
+.DS_Store
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
