@@ -21,6 +21,11 @@ public enum ErrorStatus {
     INVALID_PASSWORD(HttpStatus.UNAUTHORIZED, "MEMBER401", "비밀번호가 일치하지 않습니다."),
 
     // ── TODO: 미션에서 필요한 에러 코드 추가 ──
+    // 가게
+    RESTAURANT_NOT_FOUND(HttpStatus.NOT_FOUND, "RESTAURANT404", "존재하지 않는 가게입니다."),
+
+    // 메뉴
+    MENU_NOT_FOUND(HttpStatus.NOT_FOUND, "MENU404", "존재하지 않는 메뉴입니다."),
     ;
 
     private final HttpStatus httpStatus;
