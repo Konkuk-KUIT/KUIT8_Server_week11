@@ -44,7 +44,6 @@ public class MemberService {
                 .status(MemberStatus.ACTIVE)
                 .build();
 
-
         try {
             return memberRepository.saveAndFlush(member).getId();
         } catch (DataIntegrityViolationException ex) {
@@ -82,5 +81,17 @@ public class MemberService {
         Member member = memberRepository.findById(memberId)
                 .orElseThrow(() -> new MemberException(MEMBER_NOT_FOUND));
         return MemberRes.from(member);
+    }
+
+
+    // 회원 삭제
+
+    @Transactional
+    public void deleteMember(Long memberId) {
+
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new MemberException(MEMBER_NOT_FOUND));
+
+        memberRepository.delete(member);
     }
 }

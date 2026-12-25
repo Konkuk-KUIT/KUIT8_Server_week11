@@ -41,4 +41,10 @@ public class MemberController {
     public ApiResponse<MemberRes> getMember(@PathVariable Long memberId) {
         return ApiResponse.of(memberService.getMember(memberId));
     }
+
+    @DeleteMapping("/{memberId}")
+    @ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void deleteMember(@PathVariable Long memberId) {
+        memberService.deleteMember(memberId);
+    }
 }
