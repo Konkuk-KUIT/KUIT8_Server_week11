@@ -30,4 +30,5 @@ public class Restaurant extends BaseEntity {
     @Column(nullable = false, length = 10)
     private RestaurantStatus status;
 
+
 }
