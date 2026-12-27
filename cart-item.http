@@ -1,0 +1,69 @@
+### 메뉴 담기 - 새로 담기 (201, 항목 id) / 한 번 더 보내면 같은 id, 수량만 증가
+POST http://localhost:8080/members/1/cart-items
+Content-Type: application/json
+
+{
+  "menuId": 1,
+  "quantity": 2
+}
+
+### 메뉴 담기 - 수량이 0 (400, COMMON400)
+POST http://localhost:8080/members/1/cart-items
+Content-Type: application/json
+
+{
+  "menuId": 1,
+  "quantity": 0
+}
+
+### 메뉴 담기 - 수량 누락 (400, COMMON400)
+POST http://localhost:8080/members/1/cart-items
+Content-Type: application/json
+
+{
+  "menuId": 1
+}
+
+### 메뉴 담기 - 없는 회원 (404, MEMBER404)
+POST http://localhost:8080/members/999/cart-items
+Content-Type: application/json
+
+{
+  "menuId": 1,
+  "quantity": 2
+}
+
+### 메뉴 담기 - 없는 메뉴 (404, MENU404)
+POST http://localhost:8080/members/1/cart-items
+Content-Type: application/json
+
+{
+  "menuId": 999,
+  "quantity": 2
+}
+
+### 장바구니 보기 - 담은 회원 (200, 항목 목록)
+GET http://localhost:8080/members/1/cart-items
+
+### 장바구니 보기 - 없는 회원 (404, MEMBER404)
+GET http://localhost:8080/members/999/cart-items
+
+### 수량 바꾸기 - 성공 (200, 수량 5)
+PATCH http://localhost:8080/members/1/cart-items/1
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+### 하나 빼기 - 다른 회원 (404, CARTITEM404)
+DELETE http://localhost:8080/members/2/cart-items/1
+
+### 하나 빼기 - 성공 (200) / 한 번 더 보내면 404
+DELETE http://localhost:8080/members/1/cart-items/1
+
+### 전체 비우기 - 성공 (200) / 비어 있어도 200
+DELETE http://localhost:8080/members/1/cart-items
+
+### 전체 비우기 - 없는 회원 (404, MEMBER404)
+DELETE http://localhost:8080/members/999/cart-items

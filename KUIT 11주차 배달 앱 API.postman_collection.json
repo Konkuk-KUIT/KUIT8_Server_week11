@@ -1,0 +1,684 @@
+{
+  "info": {
+    "_postman_id": "59b05b18-3e7e-44f6-bf8a-1e4c26af3b33",
+    "name": "KUIT 11주차 배달 앱 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61077565",
+    "_collection_link": "https://go.postman.co/collection/61077565-59b05b18-3e7e-44f6-bf8a-1e4c26af3b33?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "가게 메뉴 조회",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/restaurants/:restaurantId/menus",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "restaurants",
+            ":restaurantId",
+            "menus"
+          ],
+          "variable": [
+            {
+              "key": "restaurantId",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "가게에 있는 메뉴를 조회합니다."
+      },
+      "response": [
+        {
+          "name": "200 성공",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/restaurants/:restaurantId/menus",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "restaurants",
+                ":restaurantId",
+                "menus"
+              ],
+              "variable": [
+                {
+                  "key": "restaurantId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:12:28 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": true,\n  \"code\": \"20000\",\n  \"message\": \"요청에 성공했습니다.\",\n  \"result\": [\n    {\n      \"id\": 1,\n      \"name\": \"후라이드\",\n      \"price\": 18000\n    },\n    {\n      \"id\": 2,\n      \"name\": \"양념치킨\",\n      \"price\": 19000\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "가게 메뉴 담기",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"menuId\": 1,\n  \"quantity\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/members/:memberId/cart-items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "members",
+            ":memberId",
+            "cart-items"
+          ],
+          "variable": [
+            {
+              "key": "memberId",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "가게 메뉴를 사용자의 장바구니에 담습니다.(이미 있다면 수량을 추가합니다)  \n수량이 1개 미만이라면 400을 내보냅니다."
+      },
+      "response": [
+        {
+          "name": "201 성공",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"menuId\": 1,\n  \"quantity\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:14:57 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": true,\n  \"code\": \"20000\",\n  \"message\": \"요청에 성공했습니다.\",\n  \"result\": 2\n}"
+        },
+        {
+          "name": "400 수량이 1개 미만",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"menuId\": 1,\n  \"quantity\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:16:04 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": false,\n  \"code\": \"COMMON400\",\n  \"message\": \"적어도 1개의 메뉴는 담아야 합니다.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "장바구니 보기",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/members/:memberId/cart-items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "members",
+            ":memberId",
+            "cart-items"
+          ],
+          "variable": [
+            {
+              "key": "memberId",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "사용자의 장바구니를 불러옵니다"
+      },
+      "response": [
+        {
+          "name": "200 성공",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:23:22 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": true,\n  \"code\": \"20000\",\n  \"message\": \"요청에 성공했습니다.\",\n  \"result\": [\n    {\n      \"menuId\": 1,\n      \"cartItemId\": 2,\n      \"quantity\": 2,\n      \"menuName\": \"후라이드\",\n      \"price\": 18000\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "수량 바꾸기",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/members/:memberId/cart-items/:cartItemId",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "members",
+            ":memberId",
+            "cart-items",
+            ":cartItemId"
+          ],
+          "variable": [
+            {
+              "key": "memberId",
+              "value": "1"
+            },
+            {
+              "key": "cartItemId",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "사용자의 장바구니에 담긴 특정 항목의 수량을 변경합니다.  \n- memberId: 회원 ID, cartItemId: 수량을 바꿀 장바구니 항목 ID  \n- 요청 본문의 quantity 값으로 수량이 수정됩니다.  \n- 존재하지 않는 항목이면 404를 반환합니다."
+      },
+      "response": [
+        {
+          "name": "200 성공",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items/:cartItemId",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items",
+                ":cartItemId"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                },
+                {
+                  "key": "cartItemId",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:24:41 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": true,\n  \"code\": \"20000\",\n  \"message\": \"요청에 성공했습니다.\",\n  \"result\": {\n    \"menuId\": 1,\n    \"cartItemId\": 2,\n    \"quantity\": 5,\n    \"menuName\": \"후라이드\",\n    \"price\": 18000\n  }\n}"
+        },
+        {
+          "name": "404 없는 항목",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items/:cartItemId",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items",
+                ":cartItemId"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                },
+                {
+                  "key": "cartItemId",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:25:10 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": false,\n  \"code\": \"CARTITEM404\",\n  \"message\": \"장바구니에 없는 항목\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "하나 빼기",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/members/:memberId/cart-items/:cartItemId",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "members",
+            ":memberId",
+            "cart-items",
+            ":cartItemId"
+          ],
+          "variable": [
+            {
+              "key": "memberId",
+              "value": "1"
+            },
+            {
+              "key": "cartItemId",
+              "value": "2"
+            }
+          ]
+        },
+        "description": "사용자의 장바구니에서 특정 항목 하나를 삭제합니다.  \n(현재 요청 URL이 비어 있어 엔드포인트 설정이 필요합니다.)"
+      },
+      "response": [
+        {
+          "name": "200 성공",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items/:cartItemId",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items",
+                ":cartItemId"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                },
+                {
+                  "key": "cartItemId",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:26:38 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": true,\n  \"code\": \"20000\",\n  \"message\": \"요청에 성공했습니다.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "전체 비우기",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/members/:memberId/cart-items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "members",
+            ":memberId",
+            "cart-items"
+          ],
+          "variable": [
+            {
+              "key": "memberId",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "사용자의 장바구니에 담긴 모든 항목을 한 번에 삭제합니다.  \n- memberId: 장바구니를 비울 회원 ID"
+      },
+      "response": [
+        {
+          "name": "200 성공",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/members/:memberId/cart-items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "members",
+                ":memberId",
+                "cart-items"
+              ],
+              "variable": [
+                {
+                  "key": "memberId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 27 Dec 2026 08:27:41 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"isSuccess\": true,\n  \"code\": \"20000\",\n  \"message\": \"요청에 성공했습니다.\"\n}"
+        }
+      ]
+    }
+  ]
+}
