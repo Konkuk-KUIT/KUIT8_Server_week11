@@ -1,0 +1,22 @@
+### 회원 가입
+POST http://localhost:8080/members
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "practice123",
+  "phoneNumber": "010-1234-5678",
+  "nickname": "쿠잇"
+}
+
+### 로그인
+POST http://localhost:8080/members/login
+Content-Type: application/json
+
+{
+  "email": "student@example.com",
+  "password": "practice123"
+}
+
+### 회원 조회
+GET http://localhost:8080/members/1

@@ -1,0 +1,11 @@
+### 가게 메뉴 보기 - 메뉴가 있는 가게 (200, 메뉴 목록)
+GET http://localhost:8080/restaurants/1/menus
+
+### 가게 메뉴 보기 - 메뉴가 없는 가게 (200, 빈 배열)
+GET http://localhost:8080/restaurants/2/menus
+
+### 가게 메뉴 보기 - 없는 가게 (404, RESTAURANT404)
+GET http://localhost:8080/restaurants/999/menus
+
+### 가게 메뉴 보기 - 숫자가 아닌 id (400, COMMON400)
+GET http://localhost:8080/restaurants/abc/menus
